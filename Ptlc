@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pTLC Calculator</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; display: flex; justify-content: center; padding: 20px; background: #f4f7f6; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 350px; }
+        h2 { margin-top: 0; color: #2c3e50; font-size: 1.2rem; text-align: center; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; font-size: 0.9rem; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        .result-box { margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 8px; text-align: center; }
+        .result-val { font-size: 1.5rem; font-weight: bold; color: #007bff; }
+        .unit { font-size: 0.9rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Predicted TLC</h2>
+    
+    <label>Biological Sex</label>
+    <select id="sex" onchange="calculate()">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <label>Height (meters)</label>
+    <input type="number" id="height" step="0.01" placeholder="e.g. 1.75" oninput="calculate()">
+
+    <div class="result-box">
+        <div class="unit">Calculated pTLC</div>
+        <div id="result" class="result-val">0</div>
+        <div class="unit">milliliters (mL)</div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const h = parseFloat(document.getElementById('height').value);
+        const sex = document.getElementById('sex').value;
+        let pTLC = 0;
+
+        if (h > 0) {
+            if (sex === 'male') {
+                pTLC = (7.99 * h - 7.08) * 1000;
+            } else {
+                pTLC = (6.60 * h - 5.79) * 1000;
+            }
+            document.getElementById('result').innerText = Math.round(pTLC).toLocaleString();
+        } else {
+            document.getElementById('result').innerText = "0";
+        }
+    }
+</script>
+
+</body>
+</html>
